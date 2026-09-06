@@ -1268,5 +1268,5 @@ runs/RUN_<ts>/06_final/reports/*.rpt
 
 ---
 
-*จัดทำโดย Mavis (MiniMax Code) — สำหรับนาย Chumnarn Punyasai — 24 ส.ค. 2569*
+*จัดทำโดย Mavis (MiniMax Code) — สำหรับ Chumnarn Punyasai — 24 ส.ค. 2569*
 *Apache 2.0 — ใช้/แก้/แชร์ได้ตามสะดวก*
