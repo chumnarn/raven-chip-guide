@@ -1,0 +1,217 @@
+# ============================================================
+# Raven — PicoSoC/PicoRV32 on IHP SG13G2
+# LibreLane configuration file
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. DESIGN IDENTIFICATION
+# ------------------------------------------------------------
+DESIGN_NAME: raven
+
+# ------------------------------------------------------------
+# 2. RTL SOURCES
+# ------------------------------------------------------------
+VERILOG_FILES:
+    # Top-level
+    - dir::src/raven.v
+    # PicoRV32 core + PicoSoC wrapper
+    - dir::src/picorv32/picorv32.v
+    - dir::src/picorv32/picosoc.v
+    - dir::src/picorv32/spimemio.v
+    - dir::src/picorv32/simpleuart.v
+    - dir::src/picorv32/spiflash.v
+    # Raven-specific peripherals
+    - dir::src/clock_gen.v
+    - dir::src/rc_osc_100k.v
+    - dir::src/rst_sync.v
+    - dir::src/gpio_ctrl.v
+    - dir::src/sar_adc.v
+    - dir::src/r2r_dac.v
+    - dir::src/analog_cmp.v
+    - dir::src/ot_alarm.v
+    - dir::src/sram_32x1024.v   # behavioral model
+
+# Verilog defines (e.g. -D ENABLE_MUL=1)
+VERILOG_DEFINES:
+    - ENABLE_PCPI=0
+    - ENABLE_MUL=1
+    - ENABLE_DIV=1
+    - ENABLE_FAST_MUL=0
+    - ENABLE_IRQ=1
+    - ENABLE_TRACE=0
+
+# Additional include directories
+VERILOG_INCLUDE_DIRS:
+    - dir::src/include
+    - dir::src/picorv32
+
+# ------------------------------------------------------------
+# 3. CLOCK CONSTRAINTS
+# ------------------------------------------------------------
+CLOCK_PORT: clk_ext          # input port name
+CLOCK_NET:  clk_int          # internal net name (after clock gen)
+CLOCK_PERIOD: 10.0           # ns  → 100 MHz
+CLOCK_LOAD:  0.05            # pF (typical)
+CLOCK_DRIVING_CELL: sg13g2_buf_8
+
+# Multi-clock config (if any)
+CLOCKS:
+    - { name: clk_ext, period: 10.0 }     # 100 MHz
+    - { name: rc_osc, period: 10000.0 }   # 100 kHz (low-power)
+
+# ------------------------------------------------------------
+# 4. DESIGN AREA / FLOORPLAN
+# ------------------------------------------------------------
+DIE_AREA: 0 0 1500 1500              # µm — 1.5 × 1.5 mm
+CORE_AREA: 50 50 1450 1450           # µm — core inset 50 µm
+
+# Floorplan options
+FP_SIZING: absolute
+FP_CORE_UTIL: 0.55                   # initial core utilization
+FP_ASPECT_RATIO: 1.0
+FP_CORE_MARGIN: 10                   # µm
+FP_PDN_CORE_RING: true
+FP_PDN_VWIDTH: 5.0                   # vertical power strap
+FP_PDN_HWIDTH: 5.0                   # horizontal
+FP_PDN_VPITCH: 50                    # µm
+FP_PDN_HPITCH: 50                    # µm
+FP_PDN_VOFFSET: 5
+FP_PDN_HOFFSET: 5
+FP_TAP_CELL: sg13g2_tap
+FP_ENDCAP_CELL: sg13g2_fill
+
+# ------------------------------------------------------------
+# 5. PLACEMENT
+# ------------------------------------------------------------
+PL_TARGET_DENSITY: 0.50
+PL_ROUTABILITY_DRIVEN: true
+PL_TIME_DRIVEN: true
+PL_WIRE_LENGTH_OPT: 1.0
+PL_MAX_DISPLACEMENT: 500             # µm
+
+# ------------------------------------------------------------
+# 6. CLOCK TREE SYNTHESIS
+# ------------------------------------------------------------
+CTS_TARGET_SKEW: 0.10                # ns
+CTS_MAX_SKEW: 0.20
+CTS_ROOT_BUFFER: sg13g2_buf_8
+CTS_CLK_BUFFERS:
+    - sg13g2_buf_4
+    - sg13g2_buf_8
+    - sg13g2_buf_16
+CTS_MAX_CAP: 0.5                     # pF
+
+# ------------------------------------------------------------
+# 7. ROUTING
+# ------------------------------------------------------------
+ROUTING_STRATEGY: default
+GLB_RT_OVERFLOW_ITERS: 50
+GLB_RT_ADJUSTMENT: 0.5
+GLB_RT_LSEFFORT: 10
+GLB_RT_MACRO_EXTENSION: 2
+GLB_RT_MIN_ACCESS_POINTS: 3
+
+# Antenna
+GRT_REPAIR_ANTENNAS: true
+GRT_ANTENNA_RATIO: 400
+GRT_ANTENNA_GATE_SIZE: 1.0
+
+# ------------------------------------------------------------
+# 8. POWER
+# ------------------------------------------------------------
+VDD_NETS: [vdd_core, vdd_io]
+GND_NET:  vss
+POWER_PINS:
+    - vdd_core
+    - vdd_io
+
+# ------------------------------------------------------------
+# 9. I/O PINS
+# ------------------------------------------------------------
+FP_PIN_ORDER_CFG: pin_order.cfg
+FP_CONTEXT_DEF: ""
+FP_CONSTRAINTS: ""
+
+# ------------------------------------------------------------
+# 10. MACROS / HARD BLOCKS
+# ------------------------------------------------------------
+EXTRA_LEFS: []                       # ถ้ามี SRAM hard macro เพิ่มที่นี่
+EXTRA_LIBS: []
+EXTRA_GDS_FILES: []
+EXTRA_SPICE_MODELS: []
+EXTRA_VERILOG_MODELS: []
+
+# ------------------------------------------------------------
+# 11. PROCESS / CORNERS
+# ------------------------------------------------------------
+PDK: ihp-sg13g2
+PDK_VARIANT: ""                      # _slow / _fast / _typ
+STA_CORNER: typical
+LIB:
+    - sg13g2_stdcell
+
+# Liberty variations
+LIB_TYPICAL: sg13g2_stdcell
+LIB_FAST:    sg13g2_stdcell_fast
+LIB_SLOW:    sg13g2_stdcell_slow
+LIB_SLOWEST: sg13g2_stdcell_slowest
+
+# ------------------------------------------------------------
+# 12. SIGN-OFF / VERIFICATION
+# ------------------------------------------------------------
+# DRC
+RUN_KLAYOUT_DRC: true
+RUN_KLAYOUT_XOR: false
+RUN_KLAYOUT_SIMPLEX: false
+
+# LVS
+RUN_KLAYOUT_LVS: true
+
+# Antenna
+RUN_KLAYOUT_ANTENNA_CHECK: true
+RUN_KLAYOUT_DIODE_CHECK: true
+
+# Parasitics
+RUN_SPEF_EXTRACTION: true
+
+# SDF
+RUN_KLAYOUT_SDF_MERGE: true
+
+# Magic (SG13G2 partial support)
+RUN_MAGIC_DRC: false
+RUN_MAGIC_SPICE_EXTRACT: false
+RUN_MAGIC_LVS: false
+
+# IR Drop
+RUN_IR_DROP_REPORT: false
+
+# ------------------------------------------------------------
+# 13. FLOW CONTROL
+# ------------------------------------------------------------
+QUIT_ON_TIMING_VIOLATIONS: false     # true = fail if slack < 0
+QUIT_ON_LVS_ERROR: true
+QUIT_ON_DRC_ERROR: true
+QUIT_ON_UNMAPPED_CELLS: true
+
+# ------------------------------------------------------------
+# 14. MISC / OPTIONAL
+# ------------------------------------------------------------
+PRIMARY_GDSII_OUTPUT: raven.gds
+SYNTH_STRATEGY: AREA 0               # AREA 0/1/2/3 — DELAY 0/1/2/3
+SYNTH_MAX_FANOUT: 8
+
+# Yosys specific
+SYNTH_NO_FLAT: false
+SYNTH_SHARE_RESOURCES: true
+SYNTH_BUFFERING: true
+
+# Logging
+LOG_LEVEL: INFO                      # DEBUG / INFO / WARNING / ERROR
+
+# ------------------------------------------------------------
+# 15. EQUIVALENT SCRIPTS (read-only)
+# ------------------------------------------------------------
+# LibreLane จะ generate:
+#   - config.tcl
+#   - <stage>.tcl
+#   ตามลำดับ เข้าไปดูได้ใน runs/RUN_*/
