@@ -4,7 +4,7 @@
 > **Repository อ้างอิง:** https://github.com/efabless/raven-picorv32
 > **PDK:** IHP SG13G2 (130 nm SiGe BiCMOS) — Apache License 2.0
 > **Toolchain:** LibreLane 3.x (Nix / Docker / pip)
-> **ผู้เขียน:** Mavis (MiniMax Code) — สำหรับนาย Chumnarn Punyasai
+> **ผู้เขียน:** Mavis — สำหรับ Chumnarn Punyasai
 
 ---
 
