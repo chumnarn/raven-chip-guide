@@ -661,7 +661,7 @@ vss     ground bottom 4
 verilator --lint-only -Wall \
     -Wno-DECLFILENAME \
     --top-module raven \
-    src/raven.v src/picorv32/*.v src/*.v
+    src/picorv32/*.v src/*.v
 ```
 
 ### 9.2 Functional Simulation (เบื้องต้น)
