@@ -364,8 +364,10 @@ raven-ihp/
 ### 7.1 ดาวน์โหลด PicoRV32 / PicoSoC
 
 ```bash
-mkdir -p raven-ihp/src
-cd raven-ihp/src
+# mkdir -p raven-ihp/src
+#cd raven-ihp/src
+
+cd src
 
 # PicoRV32 (มี PicoSoC อยู่ในนั้นด้วย)
 git clone https://github.com/cliffordwolf/picorv32.git
