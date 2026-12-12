@@ -1266,9 +1266,8 @@ runs/RUN_<ts>/06_final/reports/*.rpt
 7. ✅ Tape-out ผ่าน IHP MPW shuttle
 8. ✅ Bring-up บนบอร์ด
 
-ถ้าเจอจุดไหนติดขัดหรือต้องการ dive deep ใน stage ใด แจ้งได้เลยครับ — เดี๋ยวช่วยแก้เฉพาะทาง 🎯
 
 ---
 
-*จัดทำโดย Mavis (MiniMax Code) — สำหรับนาย Chumnarn Punyasai — 24 ส.ค. 2569*
+*จัดทำโดย Mavis — สำหรับ Chumnarn Punyasai — 24 ส.ค. 2569*
 *Apache 2.0 — ใช้/แก้/แชร์ได้ตามสะดวก*
